@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
-import { servicesData } from '@/app/data/servicesData';
-import { ArrowLeft, ArrowUpRight, CheckCircle, Shield, Server, Layers } from 'lucide-react';
+import { servicesData, serviceStages } from '@/app/data/servicesData';
+import { ArrowLeft, ArrowUpRight, CheckCircle } from 'lucide-react';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -35,6 +36,11 @@ export default async function ServiceDetailPage({ params }: Props) {
     notFound();
   }
 
+  const stage = serviceStages.find((s) => s.id === service.stage);
+  const pairs = service.pairsWith
+    .map((code) => servicesData.find((s) => s.code === code))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
   return (
     <>
       <Navbar />
@@ -54,25 +60,34 @@ export default async function ServiceDetailPage({ params }: Props) {
 
         {/* Hero */}
         <section className="py-20 border-b border-[#171614]/10">
-          <div className="container-custom">
-            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#B84A2B] block mb-4">
-              Practice Focus · {service.category}
-            </span>
-            <h1 className="text-[clamp(3rem,6vw,5.5rem)] font-extrabold text-[#171614] tracking-[-0.04em] leading-[0.96] max-w-5xl mb-6">
-              {service.title}
-            </h1>
-            <p className="text-xl sm:text-2xl text-[#171614]/75 max-w-3xl leading-relaxed mb-8">
-              {service.shortSummary}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {service.platforms.map((plat) => (
-                <span
-                  key={plat}
-                  className="text-xs font-mono px-3 py-1 rounded-full bg-[#171614]/[0.06] text-[#171614]/80"
-                >
-                  {plat}
-                </span>
-              ))}
+          <div className="container-custom grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7">
+              <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#B84A2B] block mb-4">
+                {service.code} · {stage?.name} · {service.engagement}
+              </span>
+              <h1 className="text-[clamp(3rem,6vw,5.5rem)] font-extrabold text-[#171614] tracking-[-0.04em] leading-[0.96] mb-6">
+                {service.title}
+              </h1>
+              <p className="text-xl sm:text-2xl text-[#171614]/75 leading-relaxed mb-8">
+                {service.shortSummary}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {service.platforms.map((plat) => (
+                  <span key={plat} className="text-xs font-mono px-3 py-1 rounded-full bg-[#171614]/[0.06] text-[#171614]/80">
+                    {plat}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="lg:col-span-5 relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-[#171614]/10">
+              <Image
+                src={service.image}
+                alt={service.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="object-cover"
+                priority
+              />
             </div>
           </div>
         </section>
@@ -81,27 +96,35 @@ export default async function ServiceDetailPage({ params }: Props) {
         <section className="py-20 border-b border-[#171614]/10">
           <div className="container-custom grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
-              <h2 className="text-3xl font-extrabold text-[#171614] tracking-tight">
-                Practice Overview
-              </h2>
-              <p className="text-base text-[#171614]/70 leading-relaxed">
-                {service.fullDescription}
-              </p>
+              <h2 className="text-3xl font-extrabold text-[#171614] tracking-tight">Practice Overview</h2>
+              <p className="text-base text-[#171614]/70 leading-relaxed">{service.fullDescription}</p>
+
               <div className="p-6 rounded-2xl bg-white border border-[#171614]/10 space-y-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#1E5A63] font-bold block">
-                  Engagement Delivery Model
-                </span>
-                <p className="text-xs text-[#171614]/65 leading-relaxed">
-                  Every engagement follows Nuberu’s disciplined four-stage delivery model: Consult, Design, Deploy, and Manage. We ensure continuous knowledge transfer and clear operational handoffs.
+                <span className="text-xs font-mono uppercase tracking-wider text-[#B84A2B] font-bold block">Outcome</span>
+                <p className="text-sm text-[#171614]/80 leading-relaxed m-0">{service.outcome}</p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white border border-[#171614]/10 space-y-3">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#1E5A63] font-bold block">Engagement Delivery Model</span>
+                <p className="text-xs text-[#171614]/65 leading-relaxed m-0">
+                  Every engagement follows three steps: Assess, Build and Run. You can begin at any step, and each step closes against agreed measures before the next begins.
                 </p>
               </div>
             </div>
 
             <div className="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-[#171614]/10 shadow-[0_20px_50px_-20px_rgba(23,22,20,0.06)]">
-              <h3 className="text-sm font-mono uppercase tracking-wider text-[#B84A2B] font-bold mb-6">
-                Core Engineering Capabilities
-              </h3>
-              <ul className="space-y-4 mb-10">
+              <h3 className="text-sm font-mono uppercase tracking-wider text-[#B84A2B] font-bold mb-6">Is this for you?</h3>
+              <ul className="space-y-4 mb-10 list-none p-0">
+                {service.fitFor.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-[#171614]/85 leading-relaxed">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B84A2B] shrink-0 mt-2" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="text-sm font-mono uppercase tracking-wider text-[#B84A2B] font-bold mb-6">What&apos;s Included</h3>
+              <ul className="space-y-4 mb-10 list-none p-0">
                 {service.capabilities.map((cap) => (
                   <li key={cap} className="flex items-start gap-3 text-sm text-[#171614]/85 leading-relaxed">
                     <CheckCircle className="w-4 h-4 text-[#B84A2B] shrink-0 mt-0.5" />
@@ -110,9 +133,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 ))}
               </ul>
 
-              <h3 className="text-sm font-mono uppercase tracking-wider text-[#1E5A63] font-bold mb-4">
-                Verified Deliverables
-              </h3>
+              <h3 className="text-sm font-mono uppercase tracking-wider text-[#1E5A63] font-bold mb-4">What You Get</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium text-[#171614]/80">
                 {service.deliverables.map((del) => (
                   <div key={del} className="p-3 rounded-xl bg-[#F4EFE6]/60 border border-[#171614]/5 flex items-center gap-2">
@@ -125,14 +146,38 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
         </section>
 
+        {/* Pairs well with */}
+        {pairs.length > 0 && (
+          <section className="py-16 border-b border-[#171614]/10">
+            <div className="container-custom">
+              <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#1E5A63] block mb-6">Pairs well with</span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {pairs.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/services/${p.slug}`}
+                    className="group p-6 rounded-2xl bg-white border border-[#171614]/10 hover:border-[#B84A2B] transition-colors"
+                  >
+                    <span className="font-mono text-[11px] text-[#B84A2B] block mb-2">{p.code}</span>
+                    <span className="text-lg font-bold text-[#171614] group-hover:text-[#B84A2B] transition-colors flex items-center gap-2">
+                      {p.title}
+                      <ArrowUpRight className="w-4 h-4 shrink-0" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* CTA */}
         <section className="py-20 bg-[#171614] text-[#F4EFE6] text-center">
           <div className="container-custom max-w-2xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
-              Initiate a {service.title} Assessment
+              Start with an assessment
             </h2>
             <p className="text-base text-[#F4EFE6]/70 mb-8">
-              Discuss your specific architecture requirements, workload compatibility, and target platform constraints with our senior engineering team.
+              Tell us your priority. We will map your environment, show the options and agree a practical first step for {service.title}, without any commitment to a platform.
             </p>
             <Link
               href="/contact"

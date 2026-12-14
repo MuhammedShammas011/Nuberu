@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import HowWeWork from '../components/HowWeWork';
-import ModelViewer3D from '../components/ModelViewer3D';
 import ApproachDiagram from '../components/ApproachDiagram';
 import { ArrowUpRight, ShieldCheck, Cpu, GitMerge } from 'lucide-react';
 
@@ -18,81 +17,26 @@ export default function AboutPage() {
     <>
       <Navbar />
       <main className="pt-24 sm:pt-28 pb-20 bg-[#F4EFE6] text-[#171614] overflow-hidden">
-        {/* Section 1: Hero / Company Overview matching Reference Image */}
-        <section className="py-10 sm:py-14 lg:py-16 border-b border-[#171614]/10 relative">
+        {/* Section 1: Hero / Company Overview */}
+        <section className="py-14 sm:py-20 lg:py-24 border-b border-[#171614]/10 relative">
           <div className="container-custom">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-              {/* Left Column: Headline & Overview */}
-              <div className="lg:col-span-6 flex flex-col justify-center z-10">
-                <span className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#B84A2B] block mb-4 sm:mb-5">
-                  COMPANY OVERVIEW
-                </span>
+            <div className="max-w-4xl flex flex-col justify-center">
+              <span className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#B84A2B] block mb-4 sm:mb-5">
+                COMPANY OVERVIEW
+              </span>
 
-                <h1 className="text-[clamp(2.85rem,5.6vw,5.2rem)] font-extrabold text-[#171614] tracking-[-0.04em] leading-[0.96] mb-6 sm:mb-7 m-0">
-                  Engineering<br />
-                  what comes next<span className="text-[#B84A2B]">.</span>
-                </h1>
+              <h1 className="text-[clamp(2.85rem,5.6vw,5.2rem)] font-extrabold text-[#171614] tracking-[-0.04em] leading-[0.96] mb-6 sm:mb-7 m-0">
+                Engineering<br />
+                what comes next<span className="text-[#B84A2B]">.</span>
+              </h1>
 
-                <p className="text-lg sm:text-[1.2rem] font-medium text-[#171614] mb-3.5 sm:mb-4 leading-snug">
-                  Connected infrastructure. Intelligent cloud. Modern applications.
-                </p>
+              <p className="text-lg sm:text-[1.25rem] font-medium text-[#171614] mb-3.5 sm:mb-4 leading-snug">
+                Connected infrastructure. Intelligent cloud. Modern applications.
+              </p>
 
-                <p className="text-[15px] sm:text-base text-[#555047] leading-relaxed max-w-xl m-0">
-                  Nuberu brings infrastructure, cloud, containers, automation and modern application capabilities together to help organisations evolve complex technology environments.
-                </p>
-              </div>
-
-              {/* Right Column: 3D Structure matching Reference Image */}
-              <div className="lg:col-span-6 w-full relative flex items-center justify-center">
-                <div className="relative w-full h-[460px] sm:h-[540px] lg:h-[620px] flex items-center justify-center">
-                  {/* Subtle Background Drafting Blueprint Orbit Rings */}
-                  <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <div className="w-[460px] h-[460px] rounded-full border border-[#171614]/[0.08]" />
-                    <div className="w-[340px] h-[340px] rounded-full border border-[#171614]/[0.06]" />
-                    <div className="w-[220px] h-[220px] rounded-full border border-[#171614]/[0.05]" />
-                  </div>
-
-                  {/* Callout 1: CLOUD INFRASTRUCTURE (Top) */}
-                  <div className="absolute top-[8%] left-[24%] sm:left-[30%] flex flex-col items-center pointer-events-none z-20">
-                    <span className="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[#68635B] text-center leading-tight">
-                      CLOUD<br />INFRASTRUCTURE
-                    </span>
-                    <div className="w-[1px] h-7 sm:h-10 border-l border-dashed border-[#171614]/35 my-1" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#171614]/75" />
-                  </div>
-
-                  {/* Callout 2: AUTOMATION & OPERATIONS (Top Right) */}
-                  <div className="absolute top-[18%] right-[2%] sm:right-[4%] flex items-center gap-2 pointer-events-none z-20">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#171614]/75" />
-                    <div className="w-7 sm:w-12 border-b border-dashed border-[#171614]/35" />
-                    <span className="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[#68635B] text-left leading-tight">
-                      AUTOMATION<br />& OPERATIONS
-                    </span>
-                  </div>
-
-                  {/* Callout 3: MODERN APPLICATIONS (Middle Right) */}
-                  <div className="absolute top-[52%] right-[0%] sm:right-[2%] flex items-center gap-2 pointer-events-none z-20">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#171614]/75" />
-                    <div className="w-7 sm:w-10 border-b border-dashed border-[#171614]/35" />
-                    <span className="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-[#68635B] text-left leading-tight">
-                      MODERN<br />APPLICATIONS
-                    </span>
-                  </div>
-
-                  {/* 3D Model Viewer with GLB */}
-                  <ModelViewer3D
-                    src="/assets/nuberu_abstract_3d_structure.glb"
-                    alt="Nuberu abstract 3D infrastructure sculpture"
-                    cameraOrbit="0deg 75deg 105%"
-                    cameraTarget="0m -0.15m 1.4m"
-                    rotationPerSecond="10deg"
-                    shadowIntensity="0.75"
-                    shadowSoftness="0.7"
-                    exposure="1.08"
-                    className="w-full h-full"
-                  />
-                </div>
-              </div>
+              <p className="text-[15px] sm:text-base text-[#555047] leading-relaxed max-w-2xl m-0">
+                Nuberu brings infrastructure, cloud, containers, automation and modern application capabilities together to help organisations evolve complex technology environments.
+              </p>
             </div>
           </div>
         </section>
