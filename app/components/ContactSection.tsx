@@ -3,19 +3,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Mail, MapPin, Send } from 'lucide-react';
+import { servicesData } from '@/app/data/servicesData';
 
 const interestOptions = [
-  'Advisory and Assessments',
-  'Data Centre and On Premises',
-  'Public Cloud',
-  'Cloud and DevOps',
-  'Container Platforms',
-  'Red Hat OpenShift',
-  'VMware Off Ramp & Migration',
-  'Application Modernisation',
-  'DevSecOps and Security',
-  'Managed Services',
-  'AI and Data Infrastructure',
+  ...servicesData.map((s) => `${s.code} ${s.title}`),
   'Other Technology Requirements',
 ];
 
@@ -183,8 +174,10 @@ export default function ContactSection() {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono text-[#171614]/40 uppercase block">Headquarters</span>
-                  <span className="font-medium">London, United Kingdom</span>
+                  <span className="text-[11px] font-mono text-[#171614]/40 uppercase block">Office</span>
+                  <span className="font-medium block">NUBERU LLP</span>
+                  <span className="font-medium block">6th Floor, Kandamkulathy Towers, MG Rd</span>
+                  <span className="font-medium block">Ernakulam 682011, Kerala, India</span>
                 </div>
               </div>
             </div>

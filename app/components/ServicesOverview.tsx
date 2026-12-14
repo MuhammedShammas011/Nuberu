@@ -37,7 +37,7 @@ export default function ServicesOverview() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="text-[1rem] sm:text-[1.08rem] leading-[1.62] text-[#555047] max-w-[480px] m-0"
           >
-            Targeted service engagements designed to modernize architecture, de-risk workload transitions, and establish Day 2 operational reliability.
+            Sixteen services across five lifecycle stages and sovereign AI. Each one is engaged as Assess, Build or Run, with one accountable partner.
           </motion.p>
         </div>
 
@@ -193,7 +193,7 @@ export default function ServicesOverview() {
         {/* Minimal Footer Strip */}
         <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="font-mono text-[11px] text-[#171614]/40 tracking-wider m-0">
-            07 ENGAGEMENT PRACTICES · ARCHITECTURE, MIGRATION & DAY 2 SRE
+            {String(servicesData.length).padStart(2, '0')} ENGAGEMENT PRACTICES · CONSULT, DESIGN, DEPLOY, MANAGE, RECOVER & SOVEREIGN AI
           </p>
           <Link
             href="/services"

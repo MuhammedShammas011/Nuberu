@@ -2,6 +2,17 @@
 
 import { motion } from 'framer-motion';
 
+const flows = [
+  { id: 'people', d: 'M165 55 V140', duration: 2.6, delay: 0.2 },
+  { id: 'accent', d: 'M72 165 C108 165 125 140 165 140', duration: 3, delay: 0.5 },
+  {
+    id: 'progress',
+    d: 'M165 140 C185 140 195 160 195 190 C195 212 200 225 205 225',
+    duration: 3.4,
+    delay: 0.8,
+  },
+];
+
 export default function ApproachDiagram() {
   return (
     <div className="relative w-full max-w-[420px] aspect-[4/3] flex items-center justify-center select-none">
@@ -94,26 +105,36 @@ export default function ApproachDiagram() {
         <circle cx="205" cy="225" r="4.5" fill="#C5BBAE" />
 
         {/* Central Active Target Node (Technology junction) */}
-        {/* Outer Animated Target Pulse Ring */}
-        <motion.circle
-          cx="165"
-          cy="140"
-          r="10"
-          stroke="#B84A2B"
-          strokeWidth="1.5"
-          fill="none"
-          animate={{
-            scale: [1, 1.18, 1],
-            opacity: [0.9, 0.45, 0.9],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 3.2,
-            ease: 'easeInOut',
-          }}
-        />
+        {/* Static target halo */}
+        <circle cx="165" cy="140" r="10" stroke="#B84A2B" strokeOpacity="0.35" strokeWidth="1" fill="none" />
         {/* Solid Center Dot */}
         <circle cx="165" cy="140" r="4.5" fill="#B84A2B" />
+
+        {/* Data packets travelling along the connectors toward the technology core */}
+        {flows.map((flow) => (
+          <g key={flow.id}>
+            <motion.path
+              d={flow.d}
+              stroke="#B84A2B"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              fill="none"
+              initial={{ pathLength: 0, opacity: 0 }}
+              whileInView={{ pathLength: 1, opacity: 0.55 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 1.4, delay: flow.delay, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <circle r="3.2" fill="#B84A2B">
+              <animateMotion
+                dur={`${flow.duration}s`}
+                begin={`${flow.delay + 1.2}s`}
+                repeatCount="indefinite"
+                path={flow.d}
+                calcMode="linear"
+              />
+            </circle>
+          </g>
+        ))}
 
         {/* Text Labels on Right */}
         <text

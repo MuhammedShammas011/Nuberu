@@ -8,34 +8,42 @@ const phases = [
   {
     step: '01',
     name: 'Consult',
-    tag: 'Discovery & Audit',
-    desc: 'We map your architecture, surface risks, and define the path forward before a single line changes.',
+    tag: 'Discovery & Assessment',
+    desc: 'Fixed-scope assessments map your environment, surface risks and options, and set the path before anything changes.',
     img: '/images/methodology/consult.jpeg',
     accent: '#B84A2B',
   },
   {
     step: '02',
     name: 'Design',
-    tag: 'Blueprint & IaC',
-    desc: 'Target architecture, infrastructure as code, and zero-downtime cutover runbooks — built to last.',
+    tag: 'Architecture & Platforms',
+    desc: 'A hybrid reference architecture, governed landing zones and one OpenShift platform across every environment.',
     img: '/images/methodology/design.jpeg',
     accent: '#1E5A63',
   },
   {
     step: '03',
     name: 'Deploy',
-    tag: 'Execution',
-    desc: 'Hardened clusters, declarative GitOps pipelines, phased migrations with guaranteed rollback.',
+    tag: 'Build & Migrate',
+    desc: 'Validated infrastructure, staged migrations with rollback plans and automated, security-scanned delivery.',
     img: '/images/methodology/deploy.jpeg',
     accent: '#B84A2B',
   },
   {
     step: '04',
     name: 'Manage',
-    tag: 'Day 2 SRE',
-    desc: 'Continuous reliability engineering, proactive security patching, and FinOps cost governance.',
+    tag: 'Run & Secure',
+    desc: '24×7 operations, patching and compliance evidence kept current as a routine, with monthly reporting.',
     img: '/images/methodology/manage.jpeg',
     accent: '#1E5A63',
+  },
+  {
+    step: '05',
+    name: 'Recover',
+    tag: 'Resilience & Recovery',
+    desc: 'Disaster recovery and ransomware protection with immutable backups and drills that prove every recovery target.',
+    img: '/images/catalogue/dr-ransomware-protection.jpg',
+    accent: '#B84A2B',
   },
 ] as const;
 
@@ -71,7 +79,7 @@ export default function HowWeWork() {
               </h2>
 
               <p className="text-[1rem] sm:text-[1.08rem] leading-[1.62] text-[#555047] max-w-[500px] mt-4 sm:mt-6 mb-8 sm:mb-10">
-                A disciplined four-stage delivery model engineered to manage risk, accelerate implementation, and ensure operational continuity.
+                A five-stage lifecycle with one accountable partner, from first assessment to always-on operations, plus a sovereign AI track.
               </p>
             </motion.div>
 

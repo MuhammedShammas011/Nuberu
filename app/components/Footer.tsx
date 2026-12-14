@@ -3,26 +3,27 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { servicesData } from '@/app/data/servicesData';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ArrowUp, Copy, Check, Mail, MapPin, Globe } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = 2026;
   const [copied, setCopied] = useState(false);
-  const [londonTime, setLondonTime] = useState('');
+  const [officeTime, setOfficeTime] = useState('');
 
   useEffect(() => {
     const updateTime = () => {
       try {
         const timeStr = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Europe/London',
+          timeZone: 'Asia/Kolkata',
           hour: '2-digit',
           minute: '2-digit',
           hour12: false,
         }).format(new Date());
-        setLondonTime(timeStr);
+        setOfficeTime(timeStr);
       } catch {
-        setLondonTime('12:00');
+        setOfficeTime('12:00');
       }
     };
 
@@ -51,15 +52,10 @@ export default function Footer() {
     { label: 'Contact & Engagement', href: '/contact' },
   ];
 
-  const serviceLinks = [
-    { label: 'Cloud and DevOps', href: '/services/cloud-devops' },
-    { label: 'Data Centre & Infrastructure', href: '/services/datacenter-infrastructure' },
-    { label: 'Container Platforms', href: '/services/container-platforms' },
-    { label: 'VMware Off Ramp', href: '/services/vmware-offramp' },
-    { label: 'Application Modernisation', href: '/services/application-modernisation' },
-    { label: 'Security & DevSecOps', href: '/services/security-devsecops' },
-    { label: 'Managed Services', href: '/services/managed-services' },
-  ];
+  const serviceLinks = servicesData.map((s) => ({
+    label: s.title,
+    href: `/services/${s.slug}`,
+  }));
 
   return (
     <footer className="bg-[#12110F] text-[#F4EFE6] relative overflow-hidden border-t border-white/[0.08]">
@@ -161,13 +157,13 @@ export default function Footer() {
                 </span>
                 <span>Operational Practice</span>
                 <span className="text-white/20">•</span>
-                <span className="text-[#F4EFE6]/60">London {londonTime ? `${londonTime} GMT` : 'GMT'}</span>
+                <span className="text-[#F4EFE6]/60">Kerala {officeTime ? `${officeTime} IST` : 'IST'}</span>
               </div>
 
               <div className="flex flex-col gap-1.5 text-xs font-mono text-[#F4EFE6]/50">
                 <span className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#B84A2B]" />
-                  <span>Headquarters: London, United Kingdom</span>
+                  <span>Office: 6th Floor, Kandamkulathy Towers, MG Rd, Ernakulam 682011, Kerala, India</span>
                 </span>
                 <span className="flex items-center gap-2">
                   <Mail className="w-3.5 h-3.5 text-[#B84A2B]" />
@@ -298,7 +294,7 @@ export default function Footer() {
         {/* Sub-Footer Precision Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6 text-xs text-[#F4EFE6]/50 font-mono relative">
           <div className="text-center lg:text-left">
-            <span>© {currentYear} NUBERU ENTERPRISE. ALL RIGHTS RESERVED.</span>
+            <span>© {currentYear} NUBERU LLP (LLPIN: ADE-0556). ALL RIGHTS RESERVED.</span>
           </div>
 
           <div className="text-center lg:absolute lg:left-1/2 lg:-translate-x-1/2">

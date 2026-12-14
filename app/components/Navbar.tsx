@@ -8,29 +8,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 
 export default function Navbar() {
-  const [isPastHero, setIsPastHero] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      const heroEl = document.getElementById('hero');
-      if (heroEl) {
-        const rect = heroEl.getBoundingClientRect();
-        // Scrolled past the first section when its bottom edge reaches near navbar height
-        setIsPastHero(rect.bottom <= 100);
-      } else {
-        setIsPastHero(window.scrollY > 300);
-      }
+      setIsScrolled(window.scrollY > 24);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const showFullNav = !isPastHero || isHovered;
 
   useEffect(() => {
     if (mobileOpen) {
@@ -54,19 +44,11 @@ export default function Navbar() {
     <>
       {/* Floating Capsule Header Container */}
       <header className="fixed top-4 sm:top-6 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-        <motion.div
-          layout
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          transition={{
-            layout: { duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] },
-          }}
-          className={`pointer-events-auto flex items-center justify-between md:justify-start ${
-            showFullNav ? 'gap-1.5 sm:gap-2' : 'gap-6 sm:gap-8'
-          } p-2 sm:p-2.5 rounded-full bg-white/95 backdrop-blur-md border border-[#171614]/10 transition-all duration-300 ${
-            isPastHero
+        <div
+          className={`pointer-events-auto flex items-center justify-between md:justify-start gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-full bg-white/95 backdrop-blur-md border transition-all duration-300 ${
+            isScrolled
               ? 'shadow-[0_14px_36px_rgba(23,22,20,0.14)] border-[#171614]/15'
-              : 'shadow-[0_8px_28px_-4px_rgba(23,22,20,0.08),0_2px_4px_rgba(23,22,20,0.04)]'
+              : 'border-[#171614]/10 shadow-[0_8px_28px_-4px_rgba(23,22,20,0.08),0_2px_4px_rgba(23,22,20,0.04)]'
           }`}
         >
           {/* Left Circular Mark Badge */}
@@ -85,41 +67,30 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop Navigation Links & Divider — Collapses after first section, smoothly expands on hover */}
-          <AnimatePresence initial={false}>
-            {showFullNav && (
-              <motion.div
-                key="desktop-nav"
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
-                transition={{ duration: 0.28, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="hidden md:flex items-center overflow-hidden whitespace-nowrap"
-              >
-                <nav className="flex items-center gap-1 sm:gap-1.5 px-1.5 lg:px-2.5" aria-label="Main Navigation">
-                  {navLinks.map((link) => {
-                    const isActive = pathname === link.href;
-                    return (
-                      <Link
-                        key={link.label}
-                        href={link.href}
-                        className={`px-3.5 sm:px-4 py-2 rounded-full text-[14px] sm:text-[14.5px] font-medium tracking-[-0.01em] transition-colors relative ${
-                          isActive
-                            ? 'text-[#B84A2B] bg-[#171614]/[0.05]'
-                            : 'text-[#171614] hover:text-[#B84A2B] hover:bg-[#171614]/[0.035]'
-                        }`}
-                      >
-                        {link.label}
-                      </Link>
-                    );
-                  })}
-                </nav>
+          {/* Desktop Navigation Links & Divider — Always visible across all sections */}
+          <div className="hidden md:flex items-center whitespace-nowrap">
+            <nav className="flex items-center gap-1 sm:gap-1.5 px-1.5 lg:px-2.5" aria-label="Main Navigation">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className={`px-3.5 sm:px-4 py-2 rounded-full text-[14px] sm:text-[14.5px] font-medium tracking-[-0.01em] transition-colors relative ${
+                      isActive
+                        ? 'text-[#B84A2B] bg-[#171614]/[0.05]'
+                        : 'text-[#171614] hover:text-[#B84A2B] hover:bg-[#171614]/[0.035]'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
 
-                {/* Thin Vertical Divider */}
-                <div className="h-5 sm:h-5.5 w-[1px] bg-[#171614]/15 mx-1.5 shrink-0" aria-hidden="true" />
-              </motion.div>
-            )}
-          </AnimatePresence>
+            {/* Thin Vertical Divider */}
+            <div className="h-5 sm:h-5.5 w-[1px] bg-[#171614]/15 mx-1.5 shrink-0" aria-hidden="true" />
+          </div>
 
           {/* Desktop CTA Pill Button */}
           <div className="hidden md:block">
@@ -165,7 +136,7 @@ export default function Navbar() {
               />
             </button>
           </div>
-        </motion.div>
+        </div>
       </header>
 
       {/* Mobile Drawer Floating Card */}

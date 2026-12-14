@@ -38,7 +38,7 @@ export default function PrivacyPage() {
               Privacy Policy.
             </h1>
             <p className="text-lg text-[#171614]/75 leading-relaxed font-mono text-xs">
-              Last updated: October 2026 · London, United Kingdom
+              Last updated: October 2026 · Ernakulam, Kerala, India
             </p>
           </div>
         </section>

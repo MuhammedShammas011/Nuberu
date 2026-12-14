@@ -47,7 +47,7 @@ const practiceAreas: PracticeArea[] = [
       'Assess, modernise, and engineer high-density compute, SAN storage fabrics, and hypervisor resilience.',
     platforms: ['VMware', 'KVM', 'Pure Storage', 'Cisco'],
     connectedTo: 'Feeds Multi-Cloud Scale',
-    href: '/services/datacenter-infrastructure',
+    href: '/services/infrastructure-hci-data-centre',
     image: '/images/capabilities/infra.jpg',
     icon: Server,
     callouts: {
@@ -65,7 +65,7 @@ const practiceAreas: PracticeArea[] = [
       'Design multi-cloud landing zones, IAM guardrails, enterprise network peering, and FinOps governance.',
     platforms: ['AWS', 'Azure', 'GCP', 'Landing Zones'],
     connectedTo: 'Hosts Container Workloads',
-    href: '/services/cloud-devops',
+    href: '/services/hybrid-cloud-landing-zones',
     image: '/images/capabilities/cloud.jpg',
     icon: Cloud,
     callouts: {
@@ -83,7 +83,7 @@ const practiceAreas: PracticeArea[] = [
       'Production-hardened Kubernetes platforms across bare-metal, edge clusters, and managed hyperscaler services.',
     platforms: ['Kubernetes', 'OpenShift', 'EKS', 'Helm'],
     connectedTo: 'Automated via GitOps',
-    href: '/services/container-platforms',
+    href: '/services/openshift-everywhere',
     image: '/images/capabilities/containers.jpg',
     icon: Boxes,
     callouts: {
@@ -101,7 +101,7 @@ const practiceAreas: PracticeArea[] = [
       'Eliminate configuration drift with zero-drift IaC, declarative pipelines, and automated release gates.',
     platforms: ['Terraform', 'Ansible', 'ArgoCD', 'GitHub Actions'],
     connectedTo: 'Drives Continuous Delivery',
-    href: '/services/cloud-devops',
+    href: '/services/automation-iac-devsecops',
     image: '/images/capabilities/automation.jpg',
     icon: Cpu,
     callouts: {
@@ -119,7 +119,7 @@ const practiceAreas: PracticeArea[] = [
       'Decouple legacy monolithic applications into distributed, event-driven services with guaranteed Day-2 resilience.',
     platforms: ['Microservices', 'Kafka', 'PostgreSQL', 'Day 2 SRE'],
     connectedTo: 'Closes Loop into Core Systems',
-    href: '/services/application-modernisation',
+    href: '/services/cloud-migration-app-modernisation',
     image: '/images/capabilities/modernisation.jpg',
     icon: RefreshCw,
     callouts: {
@@ -132,12 +132,12 @@ const practiceAreas: PracticeArea[] = [
     id: 'data-ai',
     number: '06',
     title: 'Data & AI',
-    subtitle: 'DATA PLATFORMS & MLOPS',
+    subtitle: 'SOVEREIGN AI & MLOPS',
     summary:
-      'Architect governed data lakes, real-time streaming pipelines, and secure infrastructure foundations for enterprise AI.',
-    platforms: ['Snowflake', 'Databricks', 'Apache Spark', 'MLflow'],
+      'Architect governed data foundations and sovereign AI platforms, with private model hosting, MLOps pipelines and data kept in your boundary.',
+    platforms: ['OpenShift AI', 'vLLM', 'MLflow', 'Snowflake'],
     connectedTo: 'Powers Predictive Intelligence',
-    href: '/services/cloud-devops',
+    href: '/services/sovereign-ai-platform',
     image: '/images/capabilities/data-ai.jpg',
     icon: Database,
     callouts: {
@@ -155,7 +155,7 @@ const practiceAreas: PracticeArea[] = [
       'Embed policy-as-code, zero-trust network boundaries, runtime threat detection, and continuous compliance posture.',
     platforms: ['HashiCorp Vault', 'Wiz', 'Trivy', 'Zero Trust'],
     connectedTo: 'Secures All Surface Tiers',
-    href: '/services/application-modernisation',
+    href: '/services/security-compliance-operations',
     image: '/images/capabilities/security.jpg',
     icon: ShieldCheck,
     callouts: {
