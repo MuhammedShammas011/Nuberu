@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import MobileExplore from './components/MobileExplore';
 import Capabilities from './components/Capabilities';
 import AboutSection from './components/AboutSection';
 import HowWeWork from './components/HowWeWork';
@@ -20,6 +21,7 @@ export default function Home() {
       <Navbar />
       <main id="main-content">
         <Hero />
+        <MobileExplore />
         <Capabilities />
         <AboutSection />
         <HowWeWork />
