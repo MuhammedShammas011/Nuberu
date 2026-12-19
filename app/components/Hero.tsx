@@ -57,7 +57,7 @@ export default function Hero() {
     >
       <div className="container-custom pt-2 sm:pt-5 pb-0 flex flex-col lg:grid lg:grid-cols-[0.92fr_1.18fr] gap-3 sm:gap-5 lg:gap-8 lg:items-end flex-1">
         {/* Top / Left Column: Headline, Description & Compact CTAs */}
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left lg:justify-between lg:self-stretch lg:h-full pt-1 sm:pt-2 lg:pt-3 relative z-20">
+        <div className="flex flex-col items-start text-left lg:justify-between lg:self-stretch lg:h-full pt-1 sm:pt-2 lg:pt-3 relative z-20">
           {/* Headline Block */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -77,14 +77,14 @@ export default function Hero() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-2.5 sm:mt-4 lg:mt-auto pb-1 sm:pb-4 lg:pb-10 flex flex-col items-center lg:items-start"
+            className="mt-2.5 sm:mt-4 lg:mt-auto pb-1 sm:pb-4 lg:pb-10 flex flex-col items-start"
           >
-            <p className="text-[0.88rem] sm:text-[1rem] lg:text-[1.06rem] leading-[1.48] sm:leading-[1.58] text-[#555047] max-w-[340px] sm:max-w-[460px] mb-3.5 sm:mb-5">
+            <p className="text-[0.88rem] sm:text-[1rem] lg:text-[1.06rem] leading-[1.48] sm:leading-[1.58] text-[#555047] max-w-[380px] sm:max-w-[460px] mb-3.5 sm:mb-5">
               Nuberu connects infrastructure, cloud and modern technologies to create simpler,
               scalable and resilient technology environments.
             </p>
 
-            <div className="flex flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+            <div className="flex flex-row flex-wrap items-center justify-start gap-2.5 sm:gap-3">
               <Link
                 href="/contact"
                 id="hero-cta-primary"
