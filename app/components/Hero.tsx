@@ -64,9 +64,9 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h1 className="text-[clamp(2.15rem,9vw,3.45rem)] lg:text-[clamp(2.1rem,3.85vw,3.85rem)] font-bold lg:font-semibold leading-[1.02] tracking-[-0.035em] text-[#171614] m-0">
+            <h1 className="text-[clamp(2.35rem,9.8vw,3.65rem)] lg:text-[clamp(2.1rem,3.85vw,3.85rem)] font-extrabold lg:font-semibold leading-[0.92] lg:leading-[1.02] tracking-[-0.038em] lg:tracking-[-0.035em] text-[#171614] m-0">
               Here Infrastructure
-              <span className="text-[#B84A2B] text-[clamp(1.7rem,7.1vw,2.65rem)] lg:text-[clamp(1.55rem,3vw,2.9rem)] block mt-0.5 lg:mt-0 tracking-[-0.025em] leading-[1.04]">
+              <span className="text-[#B84A2B] text-[clamp(1.72rem,7.25vw,2.75rem)] lg:text-[clamp(1.55rem,3vw,2.9rem)] font-bold lg:font-semibold block -mt-0.5 lg:mt-0 tracking-[-0.028em] lg:tracking-[-0.025em] leading-[0.96] lg:leading-[1.04]">
                 Enables Transformation.
               </span>
             </h1>
