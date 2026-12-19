@@ -14,6 +14,11 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
+  const orderedStages = [
+    ...serviceStages.filter((s) => s.id === 'sovereign-ai'),
+    ...serviceStages.filter((s) => s.id !== 'sovereign-ai'),
+  ];
+
   return (
     <>
       <Navbar />
@@ -39,7 +44,7 @@ export default function ServicesPage() {
         </section>
 
         {/* Stages and service cards */}
-        {serviceStages.map((stage) => {
+        {orderedStages.map((stage) => {
           const services = servicesData.filter((s) => s.stage === stage.id);
           const first = services[0]?.code;
           const last = services[services.length - 1]?.code;
