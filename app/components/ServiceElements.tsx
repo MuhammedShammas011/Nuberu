@@ -1,51 +1,7 @@
 import { Server, Network, ShieldCheck, ArrowUpRight } from 'lucide-react';
-import { serviceStages, deploymentModels } from '@/app/data/servicesData';
+import { deploymentModels } from '@/app/data/servicesData';
 
 const deploymentIcons = [Server, Network, ShieldCheck];
-
-/** Five lifecycle stages around a ring, with Sovereign AI at the centre. Each stage links to its section. */
-export function LifecycleWheel() {
-  const cx = 220;
-  const cy = 220;
-  const radius = 150;
-  const stages = serviceStages.filter((s) => s.id !== 'sovereign-ai');
-
-  return (
-    <svg viewBox="0 0 440 440" className="w-full max-w-[460px] h-auto" role="img" aria-label="Five lifecycle stages around Sovereign AI">
-      <circle cx={cx} cy={cy} r={radius} fill="none" stroke="#171614" strokeOpacity="0.12" strokeWidth="1.5" strokeDasharray="4 6" />
-      <circle cx={cx} cy={cy} r={78} fill="#171614" />
-      <text x={cx} y={cy - 8} textAnchor="middle" fill="#F4EFE6" fontSize="11" fontFamily="ui-monospace, monospace" letterSpacing="1.5">
-        SOVEREIGN
-      </text>
-      <text x={cx} y={cy + 10} textAnchor="middle" fill="#F4EFE6" fontSize="11" fontFamily="ui-monospace, monospace" letterSpacing="1.5">
-        AI
-      </text>
-      <text x={cx} y={cy + 30} textAnchor="middle" fill="#F4EFE6" fillOpacity="0.6" fontSize="8.5" fontFamily="ui-monospace, monospace" letterSpacing="1">
-        ONE SYSTEM
-      </text>
-
-      {stages.map((stage, i) => {
-        const angle = (-90 + i * 72) * (Math.PI / 180);
-        const x = cx + radius * Math.cos(angle);
-        const y = cy + radius * Math.sin(angle);
-        const accent = i % 2 === 0 ? '#B84A2B' : '#1E5A63';
-        return (
-          <a key={stage.id} href={`#stage-${stage.id}`}>
-            <g className="cursor-pointer">
-              <circle cx={x} cy={y} r={40} fill="#FFFFFF" stroke={accent} strokeWidth="2" />
-              <text x={x} y={y - 4} textAnchor="middle" fill={accent} fontSize="8.5" fontFamily="ui-monospace, monospace" letterSpacing="1">
-                {String(i + 1).padStart(2, '0')}
-              </text>
-              <text x={x} y={y + 13} textAnchor="middle" fill="#171614" fontSize="13" fontWeight="700">
-                {stage.name}
-              </text>
-            </g>
-          </a>
-        );
-      })}
-    </svg>
-  );
-}
 
 /** The three deployment models shown above the Sovereign AI services. */
 export function DeploymentModels() {
@@ -54,9 +10,9 @@ export function DeploymentModels() {
       {deploymentModels.map((model, i) => {
         const Icon = deploymentIcons[i];
         return (
-          <div key={model.name} className="p-6 rounded-2xl bg-white border border-[#171614]/10">
+          <div key={model.name} className="p-6 rounded-none bg-white border border-[#171614]/10">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-9 h-9 rounded-full bg-[#171614] text-[#F4EFE6] flex items-center justify-center">
+              <span className="w-9 h-9 rounded-none bg-[#171614] text-[#F4EFE6] flex items-center justify-center">
                 <Icon className="w-4 h-4" />
               </span>
               <div>
@@ -105,7 +61,7 @@ export function EngagementSteps() {
     <div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {engagementSteps.map((s) => (
-          <div key={s.step} className="p-6 rounded-2xl bg-white/[0.04] border border-white/10">
+          <div key={s.step} className="p-6 rounded-none bg-white/[0.04] border border-white/10">
             <p className="font-mono text-xs text-[#B84A2B] mb-3 m-0">{s.step}</p>
             <h4 className="text-xl font-bold text-white mb-2 m-0">{s.name}</h4>
             <p className="text-sm text-[#F4EFE6]/65 leading-relaxed mb-5">{s.description}</p>
@@ -117,7 +73,7 @@ export function EngagementSteps() {
           </div>
         ))}
       </div>
-      <div className="mt-8 p-6 rounded-2xl border border-white/10 bg-white/[0.02]">
+      <div className="mt-8 p-6 rounded-none border border-white/10 bg-white/[0.02]">
         <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#B84A2B] mb-4 m-0">What we need from you</p>
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 list-none p-0 m-0">
           {needs.map((n) => (

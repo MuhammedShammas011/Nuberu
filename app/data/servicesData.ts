@@ -603,3 +603,82 @@ export const deploymentModels = [
     description: 'Disconnected environments for the most sensitive workloads, with no path to public AI services.',
   },
 ];
+
+export interface Industry {
+  slug: string;
+  name: string;
+  summary: string;
+  /** Typical challenges this industry brings to technology work */
+  challenges: string[];
+  /** Catalogue codes of the services most relevant to this industry */
+  services: string[];
+}
+
+export const industries: Industry[] = [
+  {
+    slug: 'government',
+    name: 'Government & Public Sector',
+    summary: 'Citizen-facing platforms and internal systems that must keep data in-country, stay auditable and remain available during incidents.',
+    challenges: [
+      'Sensitive citizen data that must stay under local control',
+      'Audit evidence needed for every change and access',
+      'Aging estates that need modernising without service disruption',
+    ],
+    services: ['AI-01', 'AI-03', 'MG-02', 'DE-01'],
+  },
+  {
+    slug: 'banking-financial',
+    name: 'Banking & Financial Services',
+    summary: 'Regulated, always-on platforms where recovery targets, security evidence and controlled AI adoption are non-negotiable.',
+    challenges: [
+      'Regulatory frameworks such as APRA and Essential Eight to evidence',
+      'Recovery from ransomware that has never been tested end to end',
+      'Model risk and data residency for AI in customer-facing workflows',
+    ],
+    services: ['MG-02', 'RC-01', 'AI-02', 'AI-03'],
+  },
+  {
+    slug: 'telecommunications',
+    name: 'Telecommunications',
+    summary: 'Network and service platforms running at scale, where containers, operations and capacity planning decide the customer experience.',
+    challenges: [
+      'Consistent container platforms across data centres and clouds',
+      '24×7 operations for networks spanning many sites',
+      'Capacity planning for hardware refresh and GPU-ready workloads',
+    ],
+    services: ['DE-02', 'MG-01', 'DP-01'],
+  },
+  {
+    slug: 'healthcare',
+    name: 'Healthcare',
+    summary: 'Clinical and administrative systems where availability, recovery and privacy protect patients and staff.',
+    challenges: [
+      'Recovery of clinical systems within agreed time targets',
+      'Privacy and audit controls for patient data',
+      'Document-heavy workflows that AI could help, if kept private',
+    ],
+    services: ['RC-01', 'MG-02', 'AI-02', 'AI-05'],
+  },
+  {
+    slug: 'utilities-manufacturing',
+    name: 'Utilities & Manufacturing',
+    summary: 'Operational estates where infrastructure reliability, recovery and private AI on plant and asset data matter most.',
+    challenges: [
+      'Infrastructure that must be refreshed without stopping production',
+      'Operational data that cannot leave the site or region',
+      'Monitoring across remote assets and facilities',
+    ],
+    services: ['DP-01', 'MG-01', 'AI-04', 'RC-01'],
+  },
+  {
+    slug: 'retail-ecommerce',
+    name: 'Retail & E-commerce',
+    summary: 'Digital storefronts and back-office platforms that must scale for peak demand while keeping cloud spend under control.',
+    challenges: [
+      'Cloud spend that grows faster than visibility into cost',
+      'Migrating legacy commerce platforms without downtime',
+      'Peak-season capacity with predictable operating cost',
+    ],
+    services: ['CO-02', 'DP-02', 'MG-01'],
+  },
+];
